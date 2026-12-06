@@ -1,46 +1,70 @@
-# DriveVerify Two-Phone Camera Prototype
+# DriveVerify 🚗
 
-This is a simple website prototype for DriveVerify.
+### Smart Vehicle Security Through Driver Verification
 
-## What it does
+## About the Project
 
-- Phone 1 opens the DriveVerify start screen.
-- Phone 2 opens the DriveVerify camera screen.
-- Pressing START CAR on Phone 1 sends a command.
-- Phone 2 receives the command and opens/activates its camera.
-- Both phones can work on the same Wi-Fi network.
+DriveVerify is a vehicle-security project idea that explores how technology can help prevent unauthorized vehicle use by verifying the identity of a driver before a vehicle is started.
 
-## Setup
+The idea is to introduce an additional layer of security to vehicles by combining driver verification, camera technology, and communication between devices.
 
-1. Install Python.
-2. Open PowerShell/Command Prompt in this folder.
-3. Install Flask:
+DriveVerify aims to explore how a vehicle could recognize an authorized driver and help prevent unauthorized individuals from starting it.
 
-   pip install -r requirements.txt
+## 💡 The Idea
 
-4. Start the server:
+Imagine starting your vehicle without relying only on a traditional key or remote.
 
-   python app.py
+With DriveVerify, a user could initiate a vehicle-start request through a control device. A second device equipped with a camera would then capture the driver's image and verify whether the person is authorized to use the vehicle.
 
-5. On the PC, find its local IP address with:
+If the driver is recognized as authorized, the system could allow the vehicle-start process to continue. If the driver is not authorized, the system could deny the request and notify the vehicle owner.
 
-   ipconfig
+The long-term vision is to create a smarter vehicle-security system that adds identity verification to the vehicle-start process.
 
-   Look for the IPv4 Address, for example:
-   192.168.1.10
+## 🎯 The Problem I Want to Solve
 
-6. On Phone 1, open:
+Vehicle theft and unauthorized vehicle use are ongoing security concerns.
 
-   http://192.168.1.10:5000/
+DriveVerify explores the possibility of using intelligent technology to make vehicle access more secure by introducing an additional verification step before a vehicle is started.
 
-7. On Phone 2, open:
+## 🔮 Future Vision
 
-   http://192.168.1.10:5000/camera
+As development progresses, DriveVerify may include:
 
-8. On Phone 2, press Enable Camera and allow camera permission.
+- Facial recognition for driver verification.
+- Registration of authorized drivers.
+- Communication between multiple devices.
+- Notifications for unauthorized access attempts.
+- A secure vehicle-start authorization process.
+- Integration with a simulated or real vehicle security system.
 
-9. On Phone 1, press START CAR.
+## 🛠️ Technologies
 
-## Important
+The project is being developed using technologies such as:
 
-For a real deployment over the internet, this prototype should be changed from simple polling to a proper realtime system such as WebSockets/Firebase/Supabase, plus HTTPS for reliable browser camera permissions.
+- Python
+- Flask
+- HTML
+- CSS
+- JavaScript
+
+Additional technologies may be introduced as the project develops.
+
+## 🚧 Project Status
+
+DriveVerify is currently an **early-stage prototype under development**.
+
+The project is not complete. Its features, architecture, and implementation may change as development continues.
+
+This repository documents the development journey from an initial idea toward a working prototype.
+
+## 👨‍💻 Developer
+
+**Kamogelo Malekana**
+
+Computer Science Student | Aspiring Software Developer | AI Enthusiast
+
+GitHub: [Kamogelo-byte](https://github.com/Kamogelo-byte)
+
+---
+
+*DriveVerify — Exploring smarter ways to protect vehicles through driver verification.*
