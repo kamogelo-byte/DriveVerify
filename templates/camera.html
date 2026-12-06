@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DriveVerify - Camera</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/camera.css') }}">
+</head>
+
+<body>
+
+    <div class="camera-page">
+
+        <!-- Logo -->
+        <img
+            src="{{ url_for('static', filename='images/Logo1.jpg') }}"
+            alt="DriveVerify Logo"
+            class="driveverify-logo"
+        >
+
+        <h1>DriveVerify</h1>
+
+        <p class="subtitle">Driver Verification Camera</p>
+
+
+        <!-- Camera Screen -->
+        <div class="camera-box">
+
+            <video
+                id="camera"
+                autoplay
+                playsinline>
+            </video>
+
+            <!-- Message shown before camera starts -->
+            <div id="cameraMessage">
+                <div class="camera-icon">📷</div>
+
+                <h2>Camera Ready</h2>
+
+                <p>
+                    Waiting for the verification request...
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Status -->
+        <div class="status">
+            <span id="statusDot"></span>
+            <span id="statusText">Waiting for START CAR</span>
+        </div>
+
+
+        <!-- This button is optional/manual -->
+        <button id="startCamera" style="display: none;">
+            START CAMERA
+        </button>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+
+</body>
+
+</html>

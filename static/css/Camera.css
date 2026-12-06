@@ -1,0 +1,192 @@
+/* ==============================
+   DRIVEVERIFY CAMERA PAGE
+   ============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background: #040248;
+    color: white;
+
+    font-family: Arial, sans-serif;
+}
+
+
+/* Main page */
+
+.camera-page {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 25px 20px 40px;
+}
+
+
+/* ==============================
+   LOGO
+   ============================== */
+
+.driveverify-logo {
+    width: 90px;
+    height: 90px;
+
+    object-fit: cover;
+
+    border-radius: 18px;
+
+    margin-bottom: 10px;
+}
+
+
+/* Project name */
+
+h1 {
+    margin: 5px 0 5px;
+
+    font-size: 28px;
+}
+
+.subtitle {
+    margin: 0 0 30px;
+
+    color: #aaa;
+
+    font-size: 15px;
+}
+
+
+/* ==============================
+   CAMERA SCREEN
+   ============================== */
+
+.camera-box {
+    position: relative;
+
+    width: 100%;
+    max-width: 600px;
+
+    height: 400px;
+
+    background: #151515;
+
+    border: 2px solid #333;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+
+/* Actual camera */
+
+#camera {
+    display: none;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* Message before camera starts */
+
+#cameraMessage {
+    text-align: center;
+
+    padding: 20px;
+}
+
+.camera-icon {
+    font-size: 55px;
+
+    margin-bottom: 10px;
+}
+
+#cameraMessage h2 {
+    margin: 10px 0;
+
+    font-size: 22px;
+}
+
+#cameraMessage p {
+    margin: 0;
+
+    color: #999;
+
+    font-size: 15px;
+}
+
+
+/* ==============================
+   STATUS
+   ============================== */
+
+.status {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+    font-size: 15px;
+
+    color: #ccc;
+}
+
+#statusDot {
+    width: 12px;
+    height: 12px;
+
+    background: #777;
+
+    border-radius: 50%;
+}
+
+
+/* Camera active status */
+
+.camera-active #statusDot {
+    background: #00c853;
+}
+
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+
+@media (max-width: 600px) {
+
+    .camera-page {
+        padding-top: 20px;
+    }
+
+    .driveverify-logo {
+        width: 75px;
+        height: 75px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .camera-box {
+        height: 320px;
+    }
+}

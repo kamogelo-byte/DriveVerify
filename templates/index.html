@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DriveVerify</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/start-car.css') }}">
+</head>
+
+<body>
+
+    <div class="start-car-container">
+
+        <img
+            src="{{ url_for('static', filename='images/Logo1.jpg') }}"
+            alt="DriveVerify Logo"
+            class="driveverify-logo"
+        >
+
+        <button
+            class="start-car-button"
+            onclick="startCar()">
+            START CAR
+        </button>
+
+    </div>
+
+    <script>
+        async function startCar() {
+            try {
+                const response = await fetch("/api/start", {
+                    method: "POST"
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    console.log("Camera command sent!");
+                }
+
+            } catch (error) {
+                console.error("Error starting car:", error);
+            }
+        }
+    </script>
+
+    <script src="{{ url_for('static', filename='js/start-car.js') }}"></script>
+
+</body>
+
+</html>

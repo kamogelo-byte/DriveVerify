@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>DriveVerify - Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+
+</head>
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="top-header">
+
+    <div class="brand">
+
+        <img src="{{ url_for('static', filename='images/driveverify-logo.jpg') }}">
+
+        <span>DriveVerify</span>
+
+    </div>
+
+
+    <div class="header-right">
+
+        <button class="notification-button"
+                id="notificationButton"
+                title="Notifications">
+
+            🔔
+
+            <span class="notification-count"
+                  id="notificationCount">
+                3
+            </span>
+
+        </button>
+
+
+        <button class="profile-button"
+                id="profileButton">
+
+            👤 <span id="headerUserName">User</span>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ================= LAYOUT ================= -->
+
+<div class="dashboard-layout">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <nav>
+
+            <button class="nav-item active"
+                    data-section="dashboard">
+
+                🏠
+                <span>Dashboard</span>
+
+            </button>
+
+
+            <button class="nav-item"
+                    data-section="profile">
+
+                👤
+                <span>My Profile</span>
+
+            </button>
+
+
+            <button class="nav-item"
+                    data-section="license">
+
+                🪪
+                <span>Driver's License</span>
+
+            </button>
+
+
+            <button class="nav-item"
+                    data-section="vehicles">
+
+                🚘
+                <span>My Vehicles</span>
+
+            </button>
+
+
+            <button class="nav-item"
+                    data-section="settings">
+
+                ⚙️
+                <span>Settings</span>
+
+            </button>
+
+
+            <button class="nav-item"
+                    data-section="help">
+
+                ❓
+                <span>Help & Support</span>
+
+            </button>
+
+
+            <button class="nav-item logout-button"
+                    id="logoutButton">
+
+                🚪
+                <span>Logout</span>
+
+            </button>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboard"
+                 class="content-section active-section">
+
+            <div class="page-heading">
+
+                <h1>
+                    Welcome, <span id="dashboardUserName">User</span>! 👋
+                </h1>
+
+                <p>
+                    Here's an overview of your DriveVerify account.
+                </p>
+
+            </div>
+
+
+            <!-- Verification Summary -->
+
+            <div class="summary-grid">
+
+
+                <div class="summary-card">
+
+                    <div class="card-icon">
+                        🚗
+                    </div>
+
+                    <div>
+
+                        <h3>Driver Verification</h3>
+
+                        <p class="status verified">
+                            ✅ Verified
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="card-icon">
+                        🪪
+                    </div>
+
+                    <div>
+
+                        <h3>License Status</h3>
+
+                        <p class="status valid">
+                            Valid
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="card-icon">
+                        🚘
+                    </div>
+
+                    <div>
+
+                        <h3>Vehicle Status</h3>
+
+                        <p class="status verified">
+                            ✅ Verified
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="card-icon">
+                        📅
+                    </div>
+
+                    <div>
+
+                        <h3>Last Verification</h3>
+
+                        <p id="lastVerification">
+                            30 August 2026
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Notifications -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <h2>
+                        🔔 Notifications
+                    </h2>
+
+                    <button class="small-button"
+                            id="markNotifications">
+
+                        Mark as read
+
+                    </button>
+
+                </div>
+
+
+                <div id="notificationList">
+
+                    <div class="notification-item">
+
+                        <span>✅</span>
+
+                        <div>
+
+                            <strong>Driver verification completed</strong>
+
+                            <p>
+                                Your driver verification was successful.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="notification-item">
+
+                        <span>🚘</span>
+
+                        <div>
+
+                            <strong>Vehicle verified</strong>
+
+                            <p>
+                                Your registered vehicle has been verified.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="notification-item">
+
+                        <span>🪪</span>
+
+                        <div>
+
+                            <strong>License status updated</strong>
+
+                            <p>
+                                Your driver's license is currently valid.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROFILE ================= -->
+
+        <section id="profile"
+                 class="content-section">
+
+            <div class="page-heading">
+
+                <h1>My Profile</h1>
+
+                <p>
+                    View and manage your personal information.
+                </p>
+
+            </div>
+
+
+            <div class="dashboard-card profile-card">
+
+
+                <div class="profile-picture-section">
+
+                    <div class="profile-picture"
+                         id="profilePicture">
+
+                        👤
+
+                    </div>
+
+                    <button class="small-button"
+                            id="changePictureButton">
+
+                        Change Picture
+
+                    </button>
+
+                    <input type="file"
+                           id="profilePictureInput"
+                           accept="image/*"
+                           hidden>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="profileFullName">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                               id="profileFullName"
+                               value="User">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="profileEmail">
+                            Email
+                        </label>
+
+                        <input type="email"
+                               id="profileEmail"
+                               value="user@example.com">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="profilePhone">
+                            Phone Number
+                        </label>
+
+                        <input type="tel"
+                               id="profilePhone"
+                               value="+27 00 000 0000">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="profileDob">
+                            Date of Birth
+                        </label>
+
+                        <input type="date"
+                               id="profileDob">
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="profileAddress">
+                            Address
+                        </label>
+
+                        <textarea id="profileAddress"
+                                  rows="3"
+                                  placeholder="Enter your address"></textarea>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label>
+                            Account Creation Date
+                        </label>
+
+                        <input type="text"
+                               value="30 August 2026"
+                               readonly>
+
+                    </div>
+
+                </div>
+
+
+                <button class="primary-button"
+                        id="saveProfile">
+
+                    Save Changes
+
+                </button>
+
+
+                <p class="save-message"
+                   id="profileSaveMessage">
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= LICENSE ================= -->
+
+        <section id="license"
+                 class="content-section">
+
+            <div class="page-heading">
+
+                <h1>Driver's License</h1>
+
+                <p>
+                    View your driver's license information and verification status.
+                </p>
+
+            </div>
+
+
+            <div class="dashboard-card license-card">
+
+
+                <div class="license-status-header">
+
+                    <div>
+
+                        <h2>Driver's License</h2>
+
+                        <p>
+                            License information
+                        </p>
+
+                    </div>
+
+
+                    <span class="status-badge verified">
+                        ✅ Verified
+                    </span>
+
+                </div>
+
+
+                <div class="information-grid">
+
+
+                    <div class="information-item">
+
+                        <span>License Number</span>
+
+                        <strong id="licenseNumber">
+                            DL-00000000
+                        </strong>
+
+                    </div>
+
+
+                    <div class="information-item">
+
+                        <span>License Type / Code</span>
+
+                        <strong>
+                            Code B
+                        </strong>
+
+                    </div>
+
+
+                    <div class="information-item">
+
+                        <span>Issue Date</span>
+
+                        <strong>
+                            30 August 2026
+                        </strong>
+
+                    </div>
+
+
+                    <div class="information-item">
+
+                        <span>Expiry Date</span>
+
+                        <strong>
+                            30 August 2031
+                        </strong>
+
+                    </div>
+
+
+                    <div class="information-item">
+
+                        <span>License Status</span>
+
+                        <strong class="valid-text">
+                            Valid
+                        </strong>
+
+                    </div>
+
+
+                    <div class="information-item">
+
+                        <span>Verification Status</span>
+
+                        <strong class="verified-text">
+                            ✅ Verified
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= VEHICLES ================= -->
+
+        <section id="vehicles"
+                 class="content-section">
+
+            <div class="page-heading">
+
+                <h1>My Vehicles</h1>
+
+                <p>
+                    View and manage your registered vehicles.
+                </p>
+
+            </div>
+
+
+            <div class="dashboard-card vehicle-card">
+
+
+                <div class="vehicle-header">
+
+                    <div>
+
+                        <h2>My Vehicle</h2>
+
+                        <p>
+                            Registered vehicle information
+                        </p>
+
+                    </div>
+
+
+                    <span class="status-badge verified">
+                        ✅ Verified
+                    </span>
+
+                </div>
+
+
+                <div class="information-grid">
+
+
+                    <div class="information-item">
+
+                        <span>Registration Number</span>
+
+                        <strong>
+                            ABC 123 GP
+                        </strong>
+
+                    </div>
+
+
+                    <div class="information-item">
+
+                        <span>Vehicle Make</span>
+
+                        <strong>
+                            Toyota
+                        </strong>
+
+                    </div>
+
+
+                    <div class="information-item">
+
+                        <span>Model</span>
+
+                        <strong>
+                            Corolla
+                        </strong>
+
+                    </div>
+
+
+                    <div class="information-item">
+
+                        <span>Year</span>
+
+                        <strong>
+                            2024
+                        </strong>
+
+                    </div>
+
+
+                    <div class="information-item">
+
+                        <span>VIN</span>
+
+                        <strong>
+                            ***************
+                        </strong>
+
+                    </div>
+
+
+                    <div class="information-item">
+
+                        <span>Vehicle Verification</span>
+
+                        <strong class="verified-text">
+                            ✅ Verified
+                        </strong>
+
+                    </div>
+
+
+                    <div class="information-item">
+
+                        <span>License-Disc Status</span>
+
+                        <strong class="valid-text">
+                            Valid
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SETTINGS ================= -->
+
+        <section id="settings"
+                 class="content-section">
+
+            <div class="page-heading">
+
+                <h1>Settings</h1>
+
+                <p>
+                    Manage your account and security settings.
+                </p>
+
+            </div>
+
+
+            <div class="settings-list">
+
+
+                <div class="setting-card">
+
+                    <div>
+
+                        <h3>🔑 Change Password</h3>
+
+                        <p>
+                            Update your account password.
+                        </p>
+
+                    </div>
+
+                    <button class="secondary-button"
+                            id="changePasswordButton">
+
+                        Change
+
+                    </button>
+
+                </div>
+
+
+                <div class="setting-card">
+
+                    <div>
+
+                        <h3>📧 Change Email</h3>
+
+                        <p>
+                            Update the email address linked to your account.
+                        </p>
+
+                    </div>
+
+                    <button class="secondary-button"
+                            id="changeEmailButton">
+
+                        Change
+
+                    </button>
+
+                </div>
+
+
+                <div class="setting-card">
+
+                    <div>
+
+                        <h3>📱 Change Phone Number</h3>
+
+                        <p>
+                            Update your registered phone number.
+                        </p>
+
+                    </div>
+
+                    <button class="secondary-button"
+                            id="changePhoneButton">
+
+                        Change
+
+                    </button>
+
+                </div>
+
+
+                <div class="setting-card">
+
+                    <div>
+
+                        <h3>🔔 Notification Settings</h3>
+
+                        <p>
+                            Control how you receive notifications.
+                        </p>
+
+                    </div>
+
+                    <label class="switch">
+
+                        <input type="checkbox"
+                               id="notificationSetting"
+                               checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="setting-card">
+
+                    <div>
+
+                        <h3>🔒 Privacy Settings</h3>
+
+                        <p>
+                            Manage your privacy preferences.
+                        </p>
+
+                    </div>
+
+                    <button class="secondary-button"
+                            id="privacyButton">
+
+                        Manage
+
+                    </button>
+
+                </div>
+
+
+                <div class="setting-card">
+
+                    <div>
+
+                        <h3>🛡️ Security</h3>
+
+                        <p>
+                            Manage your account security.
+                        </p>
+
+                    </div>
+
+                    <button class="secondary-button"
+                            id="securityButton">
+
+                        Manage
+
+                    </button>
+
+                </div>
+
+
+                <div class="setting-card logout-setting">
+
+                    <div>
+
+                        <h3>🚪 Logout</h3>
+
+                        <p>
+                            Sign out of your DriveVerify account.
+                        </p>
+
+                    </div>
+
+                    <button class="danger-button"
+                            id="settingsLogoutButton">
+
+                        Logout
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HELP ================= -->
+
+        <section id="help"
+                 class="content-section">
+
+            <div class="page-heading">
+
+                <h1>Help & Support</h1>
+
+                <p>
+                    Get assistance with your DriveVerify account.
+                </p>
+
+            </div>
+
+
+            <div class="help-grid">
+
+
+                <div class="help-card">
+
+                    <div class="help-icon">
+                        ❓
+                    </div>
+
+                    <h2>Frequently Asked Questions</h2>
+
+                    <p>
+                        Find answers to common DriveVerify questions.
+                    </p>
+
+                    <button class="secondary-button"
+                            id="faqButton">
+
+                        View FAQs
+
+                    </button>
+
+                </div>
+
+
+                <div class="help-card">
+
+                    <div class="help-icon">
+                        📞
+                    </div>
+
+                    <h2>Contact Support</h2>
+
+                    <p>
+                        Contact the DriveVerify support team.
+                    </p>
+
+                    <button class="secondary-button"
+                            id="supportButton">
+
+                        Contact Support
+
+                    </button>
+
+                </div>
+
+
+                <div class="help-card">
+
+                    <div class="help-icon">
+                        ⚠️
+                    </div>
+
+                    <h2>Report a Problem</h2>
+
+                    <p>
+                        Report an issue you are experiencing.
+                    </p>
+
+                    <button class="secondary-button"
+                            id="problemButton">
+
+                        Report Problem
+
+                    </button>
+
+                </div>
+
+
+                <div class="help-card">
+
+                    <div class="help-icon">
+                        ℹ️
+                    </div>
+
+                    <h2>About DriveVerify</h2>
+
+                    <p>
+                        Learn more about DriveVerify.
+                    </p>
+
+                    <button class="secondary-button"
+                            id="aboutButton">
+
+                        About DriveVerify
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+
+</html>
