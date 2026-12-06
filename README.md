@@ -64,6 +64,7 @@ This repository documents the development journey from an initial idea toward a 
 Computer Science Student | Aspiring Software Developer | AI Enthusiast
 
 GitHub: [Kamogelo-byte](https://github.com/Kamogelo-byte)
+
 LinkedIn: [Connect with me](https://www.linkedin.com/in/kamo-malekana/)
 
 ---
